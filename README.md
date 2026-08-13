@@ -3,8 +3,8 @@ Author: Seung Min Lee
 
 - A simple REST API built with Node.js, Express, and Cloud Firestore.
 - This project demonstrates fundamental back-end development concepts, including REST API design, CRUD operations, Firebase integration, environment variable management, error handling, and modular code organization.
-- GitHub repository URL: https://github.com/smlee-blip/Simple-REST-API.git
-- Live Vercel URL: https://simple-rest-api-five.vercel.app/
+- GitHub Repository: https://github.com/smlee-blip/Simple-REST-API.git
+- Live Vercel Deployment: https://simple-rest-api-five.vercel.app/
 
 # Features
 - Create, read, update, and delete users
@@ -15,6 +15,7 @@ Author: Seung Min Lee
 - Use environment variables for sensitive configuration
 - Organize application logic using routes, controllers, and config files
 - Return consistent JSON responses for successful and unsuccessful requests
+- Deploy the REST API using Vercel
 
 # Technologies Used
 - Node.js
@@ -24,13 +25,16 @@ Author: Seung Min Lee
 - dotenv
 - JavaScript
 - npm
+- Git
+- GitHub
+- Vercel
 - Thunder Client for API testing
 
 # Code Organization
 The project separates responsibilities into different modules:
 1. routes/ defines API endpoints and HTTP methods.
 2. controllers/ contains the logic for CRUD operations.
-3. config/firebase.js initializes Firebase Admin and Cloud Firestore.
+3. config/firebase.js initializes Firebase Admin SDK and Cloud Firestore.
 4. server.js configures Express, connects the routes, and starts the server.
 This structure helps keep the code organized, readable, and easier to maintain.
 
@@ -59,7 +63,7 @@ Node-REST-API Assignment
 |---- server.js                    
 |---- serviceAccountKey.json        // not committed
    
-NOTE: .env and serviceAccountKey.json contain sensitive information and should not be uploaded to GitHub.
+NOTE: .env and serviceAccountKey.json contain sensitive Firebase credentials and are excluded from GitHub using .gitignore.
 
 # Prerequisites
 - Before running the application, make sure the following are installed or available:
@@ -89,16 +93,23 @@ NOTE: .env and serviceAccountKey.json contain sensitive information and should n
 - Rename the downloaded file to:
     serviceAccountKey.json
 - Place it in the project root directory.
+- Use the required values from the Firebase service account credentials to configure the environment variables described below.
+- Do not commit Firebase service account credentials or private keys to GitHub.
 
 # Environment Variables 
 1. Create .env file in the root directory of the project.
 2. Add the following:
    PORT=3000
-   GOOGLE_APPLICATION_CREDENTIALS=./serviceAccountKey.json
-3. .env.example file is included to show which environment variables are required.
+   FIREBASE_PROJECT_ID = "your_firebase_project_id"
+   FIREBASE_CLIENT_EMAIL = "your_firebase_client_email"
+   FIREBASE_PRIVATE_KEY = "your_firebase_private_key"
+3. .env.example file is included to show which environment variables are required without exposing actual credentials.
  .env.example
    PORT=3000
-   GOOGLE_APPLICATION_CREDENTIALS=./serviceAccountKey.json
+   FIREBASE_PROJECT_ID = "your_firebase_project_id"
+   FIREBASE_CLIENT_EMAIL = "your_firebase_client_email"
+   FIREBASE_PRIVATE_KEY = "your_firebase_private_key"
+4. For deployment, the Firebase environment variables are configured securely through Vercel Environment Variables rather than being committed to the repository.
 
 # Run the Application
 - Start the server with:
@@ -113,6 +124,8 @@ NOTE: .env and serviceAccountKey.json contain sensitive information and should n
 
 # API Overview
 The root endpoint (`GET /`) provides a description of the API and the available endpoints.
+- Local API: http://localhost:3000
+- Deployed API: https://simple-rest-api-five.vercel.app/
 
 # API Endpoints
 1. users
