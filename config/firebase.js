@@ -3,7 +3,7 @@ require("dotenv").config();
 // Import the necessary Firebase Admin SDK modules
 const { 
   initializeApp, 
-  applicationDefault 
+  cert, 
 } = require("firebase-admin/app");
 
 // Import the Firestore module from Firebase Admin SDK
@@ -13,7 +13,11 @@ const {
 
 // Initialize Firebase Admin
 initializeApp({
-  credential: applicationDefault(),
+  credential: cert({
+    projectId: process.env.FIREBASE_PROJECT_ID,
+    clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+    privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"),
+  }),
 });
 
 // Initialize Cloud Firestore
