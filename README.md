@@ -3,6 +3,8 @@ Author: Seung Min Lee
 
 - A simple REST API built with Node.js, Express, and Cloud Firestore.
 - This project demonstrates fundamental back-end development concepts, including REST API design, CRUD operations, Firebase integration, environment variable management, error handling, and modular code organization.
+- GitHub repository URL: https://github.com/smlee-blip/Simple-REST-API.git
+- Live Vercel URL: https://simple-rest-api-five.vercel.app/
 
 # Features
 - Create, read, update, and delete users
