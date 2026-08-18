@@ -39,6 +39,8 @@ The project separates responsibilities into different modules:
 This structure helps keep the code organized, readable, and easier to maintain.
 
 # Project Structure
+
+```text
 Node-REST-API Assignment
 |
 |---- config/
@@ -62,6 +64,7 @@ Node-REST-API Assignment
 |---- README.md
 |---- server.js                    
 |---- serviceAccountKey.json        // not committed
+```
    
 NOTE: .env and serviceAccountKey.json contain sensitive Firebase credentials and are excluded from GitHub using .gitignore.
 
@@ -99,16 +102,23 @@ NOTE: .env and serviceAccountKey.json contain sensitive Firebase credentials and
 # Environment Variables 
 1. Create .env file in the root directory of the project.
 2. Add the following:
-   PORT=3000
-   FIREBASE_PROJECT_ID = "your_firebase_project_id"
-   FIREBASE_CLIENT_EMAIL = "your_firebase_client_email"
-   FIREBASE_PRIVATE_KEY = "your_firebase_private_key"
+
+```bash
+PORT=3000
+FIREBASE_PROJECT_ID = "your_firebase_project_id"
+FIREBASE_CLIENT_EMAIL = "your_firebase_client_email"
+FIREBASE_PRIVATE_KEY = "your_firebase_private_key"
+```
+
 3. .env.example file is included to show which environment variables are required without exposing actual credentials.
  .env.example
-   PORT=3000
-   FIREBASE_PROJECT_ID = "your_firebase_project_id"
-   FIREBASE_CLIENT_EMAIL = "your_firebase_client_email"
-   FIREBASE_PRIVATE_KEY = "your_firebase_private_key"
+```bash
+PORT=3000
+FIREBASE_PROJECT_ID = "your_firebase_project_id"
+FIREBASE_CLIENT_EMAIL = "your_firebase_client_email"
+FIREBASE_PRIVATE_KEY = "your_firebase_private_key"
+```
+
 4. For deployment, the Firebase environment variables are configured securely through Vercel Environment Variables rather than being committed to the repository.
 
 # Run the Application
@@ -129,26 +139,31 @@ The root endpoint (`GET /`) provides a description of the API and the available 
 
 # API Endpoints
 1. users
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/users` | Retrieve all users |
-| POST | `/users` | Add a new user |
-| PUT | `/users/:id` | Update a user |
-| DELETE | `/users/:id` | Delete a user |
+| `GET` | `/users` | Retrieve all users |
+| `POST` | `/users` | Add a new user |
+| `PUT` | `/users/:id` | Update a user |
+| `DELETE` | `/users/:id` | Delete a user |
+
 2. expenses
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/expenses` | Retrieve all expenses |
-| POST | `/expenses` | Add a new expense |
-| PUT | `/expenses/:id` | Update a expense |
-| DELETE | `/expenses/:id` | Delete a expense |
+| `GET` | `/expenses` | Retrieve all expenses |
+| `POST` | `/expenses` | Add a new expense |
+| `PUT` | `/expenses/:id` | Update a expense |
+| `DELETE` | `/expenses/:id` | Delete a expense |
+
 3. income
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/income` | Retrieve all income |
-| POST | `/income` | Add a new income |
-| PUT | `/income` | Update a income |
-| DELETE | `/income` | Delete a income |
+| `GET` | `/income` | Retrieve all income |
+| `POST` | `/income` | Add a new income |
+| `PUT` | `/income` | Update a income |
+| `DELETE` | `/income` | Delete a income |
 
 # Firestore
 Firestore automatically generates a unique document ID when a new user, expense, or income record is created.
